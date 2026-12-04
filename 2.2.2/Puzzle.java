@@ -1,3 +1,6 @@
+//Sophia Liao
+//12/01/2026
+//APCSA
 
 /*
  * Activity 2.2.2
@@ -9,7 +12,7 @@ import java.util.Scanner;
 import java.io.File;
 
 public class Puzzle {
-  private String solvedPhrase;
+  private String solvedPhrase = "";
   private String phrase;
   private int currentLetterValue;
 
@@ -17,10 +20,16 @@ public class Puzzle {
   public Puzzle() {
     phrase = loadPhrase();
     setLetterValue();
-    System.out.println("Phrase: " + phrase); //temp test code
-
   }
   /* your code here - accessor(s) */
+
+  public String getSolvedPhrase() {
+    return solvedPhrase;
+  }
+
+  public int getLetterValue() {
+    return currentLetterValue;
+  }
 
   /* your code here - mutator(s) */
 
@@ -42,7 +51,7 @@ public class Puzzle {
 
     int numOfLines = 0;
     try {
-      Scanner sc = new Scanner(new File("phrases.txt"));
+      Scanner sc = new Scanner(new File("/Users/sophialiao/APCSA Classwork/2.2.2/phrases.txt"));
       while (sc.hasNextLine()) {
         tempPhrase = sc.nextLine().trim();
         numOfLines++;
@@ -55,7 +64,7 @@ public class Puzzle {
 
     try {
       int count = 0;
-      Scanner sc = new Scanner(new File("phrases.txt"));
+      Scanner sc = new Scanner(new File("/Users/sophialiao/APCSA Classwork/2.2.2/phrases.txt"));
       while (sc.hasNextLine()) {
         count++;
         String temp = sc.nextLine().trim();

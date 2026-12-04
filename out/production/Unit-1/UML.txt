@@ -1,0 +1,41 @@
++-------------------------+ 
+| Player                  | 
++-------------------------+ 
+| - name : String         | 
+| - points : int          | 
++-------------------------+ 
+| + Player()              | 
+| + Player(String)        | 
+| + getPoints(): int      | 
+| + setPoints(String)     | 
+| + getName(): String     | 
+| + setName(String)       | 
++-------------------------+
+ 
++--------------------------------+
+| Puzzle                         |
++--------------------------------+ 
+| - phrase : String              | 
+| - solvedPhrase : String        | 
+| - currentLetterValue : int     | 
++--------------------------------+
+| + Puzzle()                     |
+| + getSolvedPhrase(): String    | 
+| + getLetterValue(): int        | 
+| + setLetterValue()             | 
+| + solvePhrase(String): boolean | 
+| + loadPhrase()                 | 
+| + guessLetter(String): boolean | 
++--------------------------------+
+
++-------------------------+ 
+| Game                    |
++-------------------------+
+| - player1 : Player      | 
+| - player2 : Player      |  
+| - game : Game           |
+| - solved : boolean      | 
++-------------------------+ 
+| + Game()              | 
+| + play()                | 
++-------------------------+
