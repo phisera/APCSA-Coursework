@@ -2,48 +2,68 @@
 //12/01/2026
 //APCSA
 
-/*
+/**
  * Activity 2.2.2
- * 
+ *
  * A Player class the PhraseSolverGame
  */
 import java.util.Scanner;
 
 public class Player {
-  /* your code here - attributes */
-  private String name;
-  private int points;
+    // your code here - attributes
+    private String name;
+    private int points;
 
-  /* your code here - constructor(s) */
+    // your code here - constructor(s)
+    /**
+     * Constructs a Player with a default name and 0 points.
+     */
     public Player() {
-      name = "";
-      points = 0;
+        this.name = "";
+        this.points = 0;
     }
 
+    /**
+     * Constructs a Player with the given name and 0 points.
+     * @param inputName the player's name
+     */
     public Player(String inputName) {
-        name = inputName;
-        points = 0;
-        System.out.println("Hello " + name + "! My name is Sophia and I will be torturing you today :)");
-
+        this.name = inputName;
+        this.points = 0;
+        System.out.println("Hello " + this.name + "! My name is Sophia and I will be torturing you today :)");
     }
 
-  /* your code here - accessor(s) */
-
+    /**
+     * Returns the player's points.
+     * @return the player's current points
+     */
     public int getPoints() {
-        return points;
+        return this.points;
     }
 
+    /**
+     * Returns the player's name.
+     * @return the player's current name
+     */
     public String getName() {
-        return name;
+        return this.name;
     }
 
-  /* your code here - mutator(s) */
-
+    /**
+     * Sets the player's points.
+     * Precondition: inputPoints >= 0
+     * Postcondition: this.points = inputPoints
+     */
     public void setPoints(int inputPoints) {
-        points = inputPoints;
+        this.points = inputPoints;
     }
 
+    /**
+     * Sets the player's name.
+     * Precondition: inputName != null
+     * Postcondition: this.name = inputName
+     */
     public void setName(String inputName) {
-        name = inputName;
+        this.name = inputName;
     }
 }

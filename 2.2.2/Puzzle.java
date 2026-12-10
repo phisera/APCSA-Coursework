@@ -2,11 +2,11 @@
 //12/01/2026
 //APCSA
 
-/*
+/**
  * Activity 2.2.2
  *
  * A Puzzle class for playing the Phrase Solver Game.
- * This is mostly responsible for handling the secret phrase and making guesses
+ * This is mostly responsible for handling the secret phrase and making guesses.
  */
 import java.util.Scanner;
 import java.io.File;
@@ -16,36 +16,61 @@ public class Puzzle {
   private String phrase;
   private int currentLetterValue;
 
-  /* your code here - constructor(s) */
+  // your code here - constructor(s)
+  /**
+   * Constructs a new Puzzle with a randomly selected phrase.
+   */
   public Puzzle() {
-    phrase = loadPhrase();
+    this.phrase = loadPhrase();
     setLetterValue();
   }
-  /* your code here - accessor(s) */
 
+  // your code here - accessor(s)
+
+  /**
+   * Returns the solved phrase.
+   * @return the current solved phrase
+   */
   public String getSolvedPhrase() {
-    return solvedPhrase;
+    return this.solvedPhrase;
   }
 
+  /**
+   * Returns the current letter value.
+   * @return the current letter value
+   */
   public int getLetterValue() {
-    return currentLetterValue;
+    return this.currentLetterValue;
   }
 
-  /* your code here - mutator(s) */
+  // your code here - mutator(s)
 
-  /* ---------- provided code, do not modify ---------- */
+
+  /**
+   * Sets the letter value to a random amount.
+   * Postcondition: currentLetterValue is assigned a random value between 100 and 1000.
+   */
   public void setLetterValue() {
     int randomInt = (int) ((Math.random() * 10) + 1) * 100;
-    currentLetterValue = randomInt;
+    this.currentLetterValue = randomInt;
   }
 
+  /**
+   * Checks whether the guess matches the secret phrase.
+   * Precondition: guess != null
+   * @return true if the guess matches the phrase; otherwise, false
+   */
   public boolean isSolved(String guess) {
-    if (phrase.equals(guess)) {
+    if (this.phrase.equals(guess)) {
       return true;
     }
     return false;
   }
 
+  /**
+   * Loads a randomly selected phrase from phrases.txt.
+   * @return the randomly selected phrase
+   */
   private String loadPhrase() {
     String tempPhrase = "";
 
@@ -78,28 +103,34 @@ public class Puzzle {
 
     for (int i = 0; i < tempPhrase.length(); i++) {
       if (tempPhrase.substring(i, i + 1).equals(" ")) {
-        solvedPhrase += "  ";
+        this.solvedPhrase += "  ";
       } else {
-        solvedPhrase += "_ ";
+        this.solvedPhrase += "_ ";
       }
     }
 
     return tempPhrase;
   }
 
+  /**
+   * Checks whether a guessed letter appears in the phrase and updates the solved phrase.
+   * Precondition: guess != null and guess.length() == 1
+   * Postcondition: solvedPhrase is updated to reveal all occurrences of the guessed letter.
+   * @return true if the letter was found; otherwise, false
+   */
   public boolean guessLetter(String guess) {
     boolean foundLetter = false;
     String newSolvedPhrase = "";
 
-    for (int i = 0; i < phrase.length(); i++) {
-      if (phrase.substring(i, i + 1).equals(guess)) {
+    for (int i = 0; i < this.phrase.length(); i++) {
+      if (this.phrase.substring(i, i + 1).equals(guess)) {
         newSolvedPhrase += guess + " ";
         foundLetter = true;
       } else {
-        newSolvedPhrase += solvedPhrase.substring(i * 2, i * 2 + 1) + " ";
+        newSolvedPhrase += this.solvedPhrase.substring(i * 2, i * 2 + 1) + " ";
       }
     }
-    solvedPhrase = newSolvedPhrase;
+    this.solvedPhrase = newSolvedPhrase;
     return foundLetter;
   }
 }
